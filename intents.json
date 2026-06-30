@@ -1,0 +1,110 @@
+{
+    "title": "Student Assistant Chatbot",
+    "intents": [
+        {
+            "intent": "greeting",
+            "patterns": [
+                "(?i)^\\s*(hi|hello|hey|assalam(o)? alaikum|aoa)(\\s+there)?\\s*$"
+            ],
+            "responses": [
+                "Hi {name}! How can I help you today?",
+                "Hello {name}! What do you need help with?"
+            ]
+        },
+        {
+            "intent": "help",
+            "patterns": [
+                "(?i)^\\s*(help|what can you do|commands|menu)\\s*$"
+            ],
+            "responses": [
+                "I can help with: module info, deadlines, timetable, study tips, and reminders. Type 'exit' to quit."
+            ]
+        },
+        {
+            "intent": "set_name",
+            "patterns": [
+                "(?i)^\\s*my\\s+name\\s+is\\s+([A-Za-z]{2,20})\\s*$",
+                "(?i)^\\s*i\\s*am\\s+([A-Za-z]{2,20})\\s*$",
+                "(?i)^\\s*call\\s+me\\s+([A-Za-z]{2,20})\\s*$"
+            ],
+            "responses": [
+                "Nice to meet you, {name}!",
+                "Got it \u2014 I\u2019ll remember you, {name}."
+            ]
+        },
+        {
+            "intent": "set_module",
+            "patterns": [
+                "(?i)^\\s*(my\\s+module\\s+is|module)\\s*(CM\\d{4})\\s*$",
+                "(?i)^\\s*i\\s*am\\s+studying\\s*(CM\\d{4})\\s*$"
+            ],
+            "responses": [
+                "Okay {name}, I\u2019ll remember your module is {module}.",
+                "Saved: module = {module}."
+            ]
+        },
+        {
+            "intent": "ask_module_info",
+            "patterns": [
+                "(?i)^\\s*(tell\\s+me\\s+about|module\\s+info\\s+for|info\\s+for)\\s*(CM\\d{4})\\s*$",
+                "(?i)^\\s*what\\s+is\\s+(CM\\d{4})\\s*$"
+            ],
+            "responses": [
+                "I don\u2019t have official module details loaded yet, but I can store notes/resources you provide for {module}.",
+                "If you paste your module summary for {module}, I can remember it and repeat it later."
+            ]
+        },
+        {
+            "intent": "set_deadline",
+            "patterns": [
+                "(?i)^\\s*deadline\\s+for\\s+(CM\\d{4})\\s+is\\s+(.+)\\s*$",
+                "(?i)^\\s*set\\s+deadline\\s+(CM\\d{4})\\s+(.+)\\s*$"
+            ],
+            "responses": [
+                "Saved! Deadline for {module} is: {deadline}.",
+                "Okay {name} \u2014 I\u2019ll remember the deadline for {module}: {deadline}."
+            ]
+        },
+        {
+            "intent": "ask_deadline",
+            "patterns": [
+                "(?i)^\\s*(when\\s+is\\s+the\\s+deadline|deadline)\\s*(for\\s+(CM\\d{4}))?\\s*$"
+            ],
+            "responses": [
+                "Your saved deadline for {module} is: {deadline}.",
+                "I don\u2019t have a deadline saved yet. You can set one like: 'deadline for CM2015 is 20 Dec 2025'."
+            ]
+        },
+        {
+            "intent": "timetable",
+            "patterns": [
+                "(?i)^\\s*(timetable|class\\s+time|schedule)\\s*(for\\s+(mon|tue|wed|thu|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday))?\\s*$",
+                "(?i)^\\s*my\\s+class\\s+is\\s+on\\s+(mon|tue|wed|thu|fri|sat|sun|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\s+at\\s+(\\d{1,2}(:\\d{2})?\\s*(am|pm)?)\\s*$"
+            ],
+            "responses": [
+                "If you tell me your class day/time (e.g., 'my class is on Monday at 3pm'), I\u2019ll remember it.",
+                "Got it {name}. I can store your timetable once you share it."
+            ]
+        },
+        {
+            "intent": "study_tips",
+            "patterns": [
+                "(?i)^\\s*(study\\s+tips|how\\s+to\\s+study|help\\s+me\\s+study|revise)\\s*$"
+            ],
+            "responses": [
+                "Try a 25/5 Pomodoro cycle and do 3 active-recall questions after each block.",
+                "Use spaced repetition: review after 1 day, 3 days, 7 days, then 14 days."
+            ]
+        },
+        {
+            "intent": "goodbye",
+            "patterns": [
+                "(?i)^\\s*(bye|goodbye|see\\s+you|thanks\\s+bye)\\s*$"
+            ],
+            "responses": [
+                "Goodbye {name}! Good luck with your studies!",
+                "See you later {name} \u2014 keep going \ud83d\udcaa"
+            ]
+        }
+    ]
+}
